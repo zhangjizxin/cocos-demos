@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cocos Creator · 从零开始的编辑器学习路线</title>
+  <style>
+    :root{color-scheme:light;--ink:#19312e;--muted:#61736d;--green:#22745e;--line:#dce5de;--paper:#fffef9}
+    *{box-sizing:border-box}body{margin:0;background:#f1f4ed;color:var(--ink);font:16px/1.8 system-ui,"Microsoft YaHei",sans-serif}a{color:var(--green)}
+    header{background:#193d33;color:#fff;padding:58px max(24px,calc((100vw - 1160px)/2));}header small{color:#b9dbc9;letter-spacing:2px}h1{font-size:clamp(30px,4vw,48px);line-height:1.3;margin:16px 0}header p{max-width:780px;color:#deebe2}h2,h3,h4{line-height:1.5}h2{font-size:26px}h3{margin-top:0}h4{margin:18px 0 6px;font-size:16px}
+    .shell{max-width:1208px;margin:auto;padding:28px 24px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:32px}aside{position:sticky;top:20px;align-self:start}nav a{display:block;text-decoration:none;padding:8px 12px;border-left:2px solid var(--line);font-size:14px}nav a:hover{background:#e1eadf;border-color:var(--green)}main{min-width:0}section{scroll-margin-top:24px;margin-bottom:34px}.panel,.step{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px;margin:18px 0}.lead{color:var(--muted)}.badge{display:inline-block;font-size:12px;background:#e1eee5;color:#215e49;padding:3px 10px;border-radius:20px}.callout{border-left:4px solid #cc9d40;background:#fff6df;padding:16px 20px;border-radius:4px}ul,ol{padding-left:24px}li{margin:5px 0}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid var(--line);padding:12px;text-align:left;vertical-align:top}th{background:#e9efe5}.table-wrap{overflow-x:auto}code{background:#eaf0e7;padding:2px 5px;border-radius:4px}progress{width:100%;accent-color:var(--green);height:12px}#progressText{font-size:14px;color:var(--muted)}.done{display:flex;align-items:center;gap:10px;font-weight:600;cursor:pointer;margin-top:20px}input[type=checkbox]{width:20px;height:20px;accent-color:var(--green);flex-shrink:0}textarea{display:block;width:100%;min-height:95px;border:1px solid #c9d6ca;border-radius:8px;background:white;padding:12px;font:inherit;resize:vertical}details{border-top:1px solid var(--line);margin-top:20px;padding-top:12px}summary{cursor:pointer;color:var(--green)}.complete{border-color:#7fb298}.step-head{display:flex;gap:12px;align-items:baseline}.number{font-weight:800;color:var(--green)}footer{font-size:13px;color:var(--muted);padding:24px 0}button{font:inherit;border:1px solid #b4c5b7;background:var(--paper);border-radius:6px;padding:6px 12px;cursor:pointer}.storage{font-size:12px;color:var(--muted)}
+    @media(max-width:800px){.shell{display:block}aside{position:static;margin-bottom:28px}nav{display:flex;flex-wrap:wrap}nav a{padding:6px 10px}header{padding:36px 24px}.panel,.step{padding:20px}}
+    @media print{aside,.done,button{display:none}.shell{display:block;padding:0}header{background:white;color:black;padding:0}header p,header small{color:#333}.step,.panel{break-inside:avoid}textarea{min-height:60px}body{background:white}}
+  </style>
+</head>
+<body>
+<header>
+  <small>COCOS CREATOR 3.8.8 · BEGINNER ROADMAP</small>
+  <h1>先认识编辑器，<br>再让画面动起来。</h1>
+  <p>写给第一次接触 Cocos Creator 的学习者。以 2D 和 UI 为主线，按照“认识 → 操作 → 修改参数 → 观察 → 解释”的顺序学习，最后独立完成一个可交互的小作品。</p>
+  <span class="badge">16 个步骤</span> <span class="badge">参数实验</span> <span class="badge">逐步验收</span>
+</header>
+<div class="shell">
+  <aside>
+    <h3>我的学习进度</h3>
+    <progress id="progress" max="16" value="0" aria-label="学习完成进度"></progress>
+    <p id="progressText" aria-live="polite">已完成 0 / 16 步</p>
+    <nav aria-label="学习目录">
+      <a href="#start">开始之前</a><a href="#concepts">节点、组件与控件</a><a href="#method">参数怎么学</a><a href="#roadmap">16 步学习路线</a><a href="#reference">常用参数清单</a><a href="#finish">完成标准与资料</a>
+    </nav>
+    <p class="storage" id="storageStatus">进度和笔记保存在当前浏览器中。更换浏览器或文件位置后可能无法沿用，请另存重要笔记。</p>
+    <button id="reset" type="button">重置勾选进度</button>
+  </aside>
+  <main>
+    <section id="start">
+      <h2>开始之前：先搭好练习环境</h2>
+      <div class="panel">
+        <p>此仓库示例项目声明的版本为 <strong>3.8.8</strong>。优先通过 Cocos Dashboard 安装并使用相同版本，避免一开始被版本差异分散注意力。</p>
+        <ol><li>单独创建一个 2D 练习项目，命名为 <code>CreatorLearning</code>，用于自由修改、试错。</li><li>新建练习场景，保存后预览，确认能看到画面并找到控制台。</li><li>准备一张普通 PNG、一张带透明边缘的 PNG 和一个短音效，后续作为练习素材。</li><li>把本页作为检查表，完成一项的验收后再勾选。每天按自己节奏完成一小步即可。</li></ol>
+        <p class="callout">前 12 步以编辑器操作为主。JavaScript 100 题可同步学习；Creator 3.x 的组件脚本通常使用 TypeScript，第 13 步再补充类型、类、装饰器等必要语法。</p>
+      </div>
+    </section>
+    <section id="concepts">
+      <h2>先分清：节点、组件、控件</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>概念</th><th>怎么理解</th><th>编辑器里的例子</th></tr></thead>
+        <tbody>
+          <tr><td><strong>节点 Node</strong></td><td>场景层级中的基本对象，承载组件，拥有父子关系、位置、旋转和缩放。节点本身不等于一张图。</td><td>层级管理器中的每一项通常是一个节点。</td></tr>
+          <tr><td><strong>组件 Component</strong></td><td>挂在节点上的功能模块。多个组件组合成一个对象的能力。</td><td>Sprite 负责精灵显示；Label 显示文字；Button 处理按钮交互。</td></tr>
+          <tr><td><strong>控件 / UI 控件</strong></td><td>面向界面用途的称呼，例如按钮、输入框、滚动列表。不是与 Component 并列的一种引擎基类。</td><td>一个按钮控件常由节点、UITransform、Sprite、Button，以及显示文字的子节点组成。Button 本身也是组件。</td></tr>
+        </tbody>
+      </table></div>
+      <div class="panel"><strong>动手辨认：</strong>创建一个 Button，展开它的子节点，再选中父节点查看属性检查器。说出“哪个是节点、哪些是组件、哪些组合共同构成按钮控件”。关闭 Button 组件后图片通常还在；关闭负责显示的 Sprite 后交互能力与视觉表现要分别检查。</div>
+    </section>
+    <section id="method">
+      <h2>每个参数都用同一套方法学</h2>
+      <div class="panel">
+        <ol><li><strong>先记录：</strong>参数名、所属节点 / 组件、当前值、你预测的作用。</li><li><strong>只改一个：</strong>先改一个明显不同的有效值，再观察场景和预览的区别。</li><li><strong>找关联：</strong>检查是否受父节点、锚点、资源类型、布局或其他组件控制。</li><li><strong>试边界：</strong>在允许的范围内试 0、最小值、最大值和开关；下拉选项逐个比较。</li><li><strong>还原并解释：</strong>恢复原值，用自己的话解释“改了什么、影响了谁、什么时候会用到”。</li></ol>
+        <p>遇到陌生字段，先查看鼠标悬停说明，再查对应版本文档。<strong>不要求背下所有组件参数，但使用一个组件前，应能解释当前可见字段。</strong>某些字段只会在特定模式或资源类型下出现。</p>
+        <p class="callout">验收时要实际操作：让学习者现场改一个参数并预测结果，比只问“看懂了吗”更有效。参数改动互相覆盖时，先查 Layout、Widget、动画和脚本。</p>
+      </div>
+    </section>
+    <section id="roadmap"><h2>16 步，从认识编辑器到独立完成</h2><p class="lead">每一步都要留下能复现的场景或预制体。先做完操作与参数实验，再对照验收标准。</p><div id="steps"></div></section>
+    <section id="reference">
+      <h2>常用参数观察清单</h2>
+      <p class="lead">作为检查方向使用，具体字段名称和可用项以 3.8.8 属性检查器为准。先掌握常用 2D/UI 组件，再按项目需要扩展。</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>对象 / 组件</th><th>优先观察</th><th>容易忽略的关联</th></tr></thead>
+        <tbody>
+          <tr><td>Node</td><td>Active、Position、Rotation、Scale、Layer</td><td>父节点变换影响子节点；父节点未激活会影响整个子树；Layer 需与相机可见性匹配。</td></tr>
+          <tr><td>UITransform</td><td>Content Size、Anchor Point</td><td>内容尺寸不等于缩放；改变锚点后，保持相同位置数值时画面可能移动。</td></tr>
+          <tr><td>Sprite</td><td>Sprite Frame、Color、Size Mode、Type，以及模式相关字段</td><td>SLICED 需要九宫格边距；FILLED 才有对应填充设置；大小可能由 Size Mode 或布局影响。</td></tr>
+          <tr><td>Label</td><td>String、Font Size、Line Height、Alignment、Overflow、字体资源</td><td>文本框尺寸、换行与溢出模式共同决定最终表现，缩小适配可能改变实际显示字号。</td></tr>
+          <tr><td>Widget / Layout</td><td>对齐目标与边距 / 排列类型、间距、内边距、Resize Mode</td><td>它们可能驱动位置或尺寸；先明确哪个组件负责哪个轴，避免多个规则争夺同一属性。</td></tr>
+          <tr><td>Button / Toggle</td><td>Interactable、Transition 与状态资源 / Is Checked、组关系与事件</td><td>按钮状态与视觉资源分开；Toggle 组影响多选或单选行为；事件目标必须正确。</td></tr>
+          <tr><td>ProgressBar / Slider</td><td>Progress、Total Length、Bar Sprite、Mode / Handle、Direction</td><td>进度常在 0～1；进度条需要正确的显示节点和 Sprite 模式，滑块需要正确绑定手柄。</td></tr>
+          <tr><td>ScrollView / Mask</td><td>Content、滚动方向、惯性、弹性 / 裁剪类型与范围</td><td>Content 比视口大才有明显滚动空间；Mask 的范围与视口尺寸要一致。</td></tr>
+          <tr><td>Camera / Canvas</td><td>Projection、Visibility、Clear Flags / 相机引用、适配相关设置</td><td>2D 与 3D 投影不同；Canvas、相机和项目设计分辨率共同影响显示。</td></tr>
+          <tr><td>Animation / AudioSource</td><td>动画剪辑、默认剪辑、Play On Load / Clip、Loop、Volume、Play On Awake</td><td>预览状态与运行状态需分别检查；浏览器音频可能需要用户先点击页面。</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+    <section id="finish">
+      <h2>学完以后，应该能做到什么？</h2>
+      <div class="panel"><ul><li>从空场景创建一套能适配不同窗口尺寸的简单 UI。</li><li>看到一个控件，能拆解它的节点、组件、资源引用和事件连接。</li><li>发现异常时，按层级、激活状态、相机、布局、资源、脚本的顺序排查。</li><li>使用文档解释自己用到的组件参数，而不是只照着视频拖拽。</li><li>使用预制体和简单 TypeScript 脚本完成一个可运行的小作品。</li></ul>
+      <p>接下来按目标选择专项：2D 物理与碰撞、粒子与特效、资源加载与场景切换、性能分析，或 3D 的相机、材质、灯光与模型。不要一开始把全部专项混在一起学。</p>
+      <h4>配套学习资料</h4><ul><li><a href="https://docs.cocos.com/creator/3.8/manual/zh/" target="_blank" rel="noopener noreferrer">Cocos Creator 3.8 官方用户手册</a>：优先查编辑器、UI 系统、资源与脚本章节。</li><li><a href="https://docs.cocos.com/creator/3.8/api/zh/" target="_blank" rel="noopener noreferrer">Cocos Creator 3.8 API 文档</a>：开始写脚本后查类、属性和方法。</li><li>仓库里的 <code>2D-Component</code> 可用于对照组件示例，<code>JavaScript-100</code> 可用于练习编程基础。</li></ul></div>
+    </section>
+    <footer>学习顺序可以放慢，验收标准不要跳过。修改前先保存，实验结束后还原或另存场景。</footer>
+  </main>
+</div>
+<script>
+const lessons = [
+  {title:'认识编辑器的工作区',goal:'能找到东西，知道每个面板负责什么。',tasks:['找到层级管理器、场景编辑器、属性检查器、资源管理器、控制台。','新建并保存场景，练习选择、移动视图、缩放视图、聚焦选中节点、撤销和重做。','启动预览，区分编辑器场景视图与实际运行画面。'],params:'比较选中场景节点、图片资源、脚本资源时，属性检查器显示内容的区别。',check:'关闭一个面板后能重新打开；能从资源找到场景并预览，指出控制台错误所在位置。'},
+  {title:'节点、父子关系与变换',goal:'理解场景不是一张平面图，而是一棵节点树。',tasks:['创建父节点和两个子节点，分别重命名。','移动、旋转、缩放父节点，观察子节点跟随变化。','切换节点 Active，再禁用一个组件，比较影响范围。'],params:'Position 的 X/Y/Z，Rotation、Scale；对比父子节点的局部变换，不把局部坐标直接当作世界坐标。',check:'搭出“角色 → 身体 / 名字”的层级；能预测移动父节点、移动子节点各自影响谁。'},
+  {title:'组件与 UI 控件的组成',goal:'建立“节点承载组件，组件组合能力”的认识。',tasks:['分别创建 Sprite、Label、Button，查看每个节点上的组件。','给一个空节点添加 Sprite，设置资源后观察显示变化。','在练习副本上禁用 Sprite 或 Button，比较显示和交互。'],params:'组件启用开关、节点 Active；认识引用字段，区分拖入节点、组件和资源的不同要求。',check:'不看教程，拆解一个按钮控件；能解释 Button 为什么既被叫作按钮控件，又是一个组件。'},
+  {title:'2D 坐标、尺寸与锚点',goal:'分清位置、内容尺寸和缩放。',tasks:['在 Canvas 下创建两个 Sprite，设置相同的 UITransform 内容尺寸。','将其中一个的 Scale 改为 2，比较内容尺寸与视觉尺寸。','分别将锚点设为中心和左下角，观察同一位置下的显示变化。'],params:'UITransform 的 Width/Height、Anchor Point X/Y，以及 Node 的 Position/Scale；注意 Sprite 的 Size Mode 可能重设尺寸。',check:'把一张图准确摆到指定位置；能解释“宽度 100、缩放 2”与“宽度 200、缩放 1”记录的属性差异。'},
+  {title:'图片资源与 Sprite',goal:'知道图片如何成为场景里的图像。',tasks:['导入 PNG，查看纹理资源和 SpriteFrame 子资源。','分别使用普通图、带透明边缘图、适合拉伸的 UI 背景图。','比较 SIMPLE、SLICED、TILED、FILLED 模式；九宫格实验先设置合适的边距。'],params:'Sprite Frame、Color、Size Mode、Type；切换 FILLED 后观察填充方向、起点与范围，切换 SLICED 后观察边角。',check:'做出一个放大后边角不明显变形的面板背景；能说明普通拉伸与九宫格拉伸的适用场景。'},
+  {title:'文字与 Label 排版',goal:'能控制一段文字的显示效果。',tasks:['创建标题、正文、数字三种 Label。','同一段长文字，分别放进宽文本框和窄文本框。','比较换行、对齐和不同溢出模式；尝试字体资源。'],params:'String、Font Size、Line Height、Horizontal/Vertical Align、Overflow、Wrap Text，以及字体相关设置。',check:'做一张说明卡片，标题居中、正文可读、长文字处理明确；能解释文字为何被裁切或变小。'},
+  {title:'Canvas、相机与屏幕适配',goal:'理解编辑器摆得好不代表所有屏幕都合适。',tasks:['找到 Canvas、关联的 Camera 和项目中的设计分辨率设置。','在预览中比较横屏、竖屏、宽窗口、窄窗口。','对照相机 Visibility 和节点 Layer，观察匹配关系；实验前记下原值。'],params:'Canvas 的相机引用、项目屏幕适配设置；Camera 的 Projection、Visibility 和清屏设置，区分设计尺寸与实际窗口尺寸。',check:'能解释某个节点为何在场景视图可见但预览不可见；记录两种屏幕比例下的布局问题。'},
+  {title:'Widget 与 Layout 自动布局',goal:'让布局跟随容器变化。',tasks:['用 Widget 做左上角标题和右下角按钮，改变窗口尺寸观察。','用 Layout 排列三个按钮，调整排列方向和间距。','在副本中让 Widget 或 Layout 接管一个属性，再尝试手动修改，观察覆盖行为。'],params:'Widget 对齐边、偏移量、百分比与绝对值、Target、Align Mode；Layout 的 Type、Spacing、Padding、Resize Mode。',check:'制作一个顶部标题栏和等间距按钮组；能指出每个位置和尺寸分别由谁控制。'},
+  {title:'Button 与 Toggle 交互状态',goal:'先看懂交互组件，再开始绑定业务脚本。',tasks:['创建一个 Button，比较正常、按下、悬停（有鼠标时）、禁用状态。','尝试颜色、精灵和缩放过渡，按模式准备相应资源。','创建多个 Toggle，比较独立选择与 ToggleContainer 分组行为；查看事件配置区域。'],params:'Interactable、Transition、状态颜色/图片、Duration、Zoom Scale；Toggle 的选中状态和组设置。',check:'按钮在按下和禁用时有明确视觉反馈；能说明事件配置的 Target、Component、Handler 分别要指向什么（脚本绑定留到第 14 步）。'},
+  {title:'输入框、进度条与滑块',goal:'认识接收输入和展示数值的控件。',tasks:['创建 EditBox，比较提示文字与实际输入文字。','创建 ProgressBar，将进度依次设为 0、0.5、1。','创建 Slider，绑定正确的手柄节点，比较横向与纵向拖动。'],params:'EditBox 的输入模式、最大长度、文字与占位内容；ProgressBar 的 Bar Sprite、Mode、Total Length、Progress；Slider 的 Handle、Direction、Progress。',check:'能搭出“姓名输入 + 音量滑块 + 进度条”的设置面板；区分滑块输入与进度条显示。'},
+  {title:'ScrollView、Mask 与列表',goal:'看懂视口和内容的分工。',tasks:['创建滚动视图，明确 View、Content、Mask 各自所在节点。','用 Label 或卡片做 20 条内容，让 Content 超出视口。','比较横向/纵向滚动、惯性、弹性；观察 Mask 是否裁掉视口外内容。'],params:'Content 引用、Horizontal/Vertical、Inertia、Elastic、Brake；Mask 的类型和范围，Content 的尺寸及布局规则。',check:'做出只向一个方向滚动的列表；遇到不能滚动时，能检查 Content 引用、内容尺寸和滚动方向。'},
+  {title:'Prefab、动画与声音',goal:'让可复用的界面元素具备表现效果。',tasks:['将一张卡片制作成 Prefab，拖出两个实例；实验实例修改、还原和应用到资源的区别。','给卡片制作一个短动画，记录位置或缩放，比较关键帧和插值。','添加 AudioSource，绑定短音效，测试自动播放和循环；浏览器受限时先与页面交互。'],params:'Prefab 实例覆盖与资源关联；Animation 默认剪辑、自动播放、剪辑循环设置；AudioSource 的 Clip、Loop、Volume、Play On Awake。',check:'两个实例来自同一个 Prefab，能正确区分实例与资源；能预览动画和声音，并解释它们何时播放。'},
+  {title:'第一个 TypeScript 组件脚本',goal:'把编程基础连接到编辑器。',tasks:['先掌握变量、判断、循环、函数、数组和对象，再认识 TypeScript 类型、类、继承与装饰器。','创建一个继承 Component 的脚本，挂到节点，在 onLoad 和 start 中输出日志。','声明一个可在检查器编辑的数值属性，分别设置两个节点上的值，运行并输出。'],params:'认识 @ccclass、@property、节点和组件引用的序列化；区分脚本默认值与检查器中保存的实例值。',check:'能从日志确定脚本挂在哪个节点；修改检查器属性后运行生效；不在 update 中无节制输出日志。'},
+  {title:'事件绑定与控件联动',goal:'用一次点击串起编辑器和脚本。',tasks:['创建计数文本和按钮，点击按钮让计数加 1。','在 Button 的点击事件中配置目标节点、脚本组件和处理方法。','让 Slider 的数值更新 ProgressBar 和百分比 Label；读取 EditBox 内容用于问候文字。'],params:'核对事件引用、处理方法、组件属性引用；认识检查器绑定与代码监听两种方式，先选一种以避免重复注册。',check:'点击一次只加 1；空引用或事件失效时能沿绑定链逐项排查；滑块显示 0%、50%、100% 正确。'},
+  {title:'独立作品：学习打卡面板',goal:'组合已经学过的内容，而不是引入大量新知识。',tasks:['先画草图：标题、姓名输入、任务列表、完成勾选、进度条、提交按钮、结果弹窗。','将任务行制作成 Prefab，先用固定的三个任务完成主流程。','用脚本统计已完成数量并更新进度；提交后显示姓名和完成数量，提供关闭弹窗和重置功能。'],params:'逐个检查控件引用、布局职责、弹窗激活状态、按钮状态；补充任务全未完成、全部完成、姓名为空的处理规则。',check:'从空场景独立完成；不依赖编辑器临时改值才能运行；在两种窗口比例下无明显遮挡，并能完整演示重置后再次操作。'},
+  {title:'排错、构建与讲解复盘',goal:'把“能做出来”变成“能解释、能交付”。',tasks:['在练习副本中依次制造错误：关闭父节点、清空资源引用、改错相机可见性、让布局覆盖位置，然后逐个定位修复。','清理控制台错误，使用构建发布面板选择 Web 平台，查看配置并构建。','使用编辑器或本地 HTTP 服务测试构建产物，记录构建路径、启动方式和已知限制；不依赖双击构建后的 HTML。'],params:'认识构建平台、起始场景与参与构建的场景等配置；检查资源引用、运行日志和预览/构建环境差异。',check:'交付可运行作品和简短说明；随机抽取三个用过的组件，现场解释参数并预测修改结果。'}
+];
+const storageKey = 'creator-3.8.8-learning-roadmap-v1';
+let saved = {};
+try { const value = JSON.parse(localStorage.getItem(storageKey) || '{}'); if (value && typeof value === 'object' && !Array.isArray(value)) saved = value; }
+catch { document.getElementById('storageStatus').textContent = '浏览器未提供可用的本地存储，本次仍可勾选和记笔记；关闭页面后可能丢失。'; }
+const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const container = document.getElementById('steps');
+lessons.forEach((item, index) => {
+  const id = String(index + 1).padStart(2, '0');
+  const article = document.createElement('article');
+  article.className = 'step'; article.id = 'step-' + id;
+  article.innerHTML = `<div class="step-head"><span class="number">${id}</span><h3>${escapeHtml(item.title)}</h3></div><p class="lead">${escapeHtml(item.goal)}</p><h4>动手任务</h4><ol>${item.tasks.map(task => `<li>${escapeHtml(task)}</li>`).join('')}</ol><h4>参数观察重点</h4><p>${escapeHtml(item.params)}</p><h4>通过标准</h4><p>${escapeHtml(item.check)}</p><label class="done"><input type="checkbox" id="done-${id}">我已完成操作，并能通过本步验收</label><details><summary>记录参数实验与问题</summary><label for="note-${id}">参数 / 原值 → 新值 / 预测 / 实际结果 / 还没理解的问题</label><textarea id="note-${id}" placeholder="例如：锚点 X 从 0.5 改到 0，位置保持不变，观察图片如何移动……"></textarea></details>`;
+  container.appendChild(article);
+  const checkbox = article.querySelector('input'); const note = article.querySelector('textarea');
+  checkbox.checked = saved[id]?.done === true;
+  note.value = typeof saved[id]?.note === 'string' ? saved[id].note : '';
+  article.classList.toggle('complete', checkbox.checked);
+  const persist = () => {
+    saved[id] = { done: checkbox.checked, note: note.value };
+    article.classList.toggle('complete', checkbox.checked);
+    try { localStorage.setItem(storageKey, JSON.stringify(saved)); }
+    catch { document.getElementById('storageStatus').textContent = '笔记未能保存到浏览器，请另行复制保存。'; }
+    updateProgress();
+  };
+  checkbox.addEventListener('change', persist); note.addEventListener('input', persist);
+});
+function updateProgress() {
+  const count = container.querySelectorAll('input:checked').length;
+  document.getElementById('progress').value = count;
+  document.getElementById('progressText').textContent = `已完成 ${count} / ${lessons.length} 步`;
+}
+document.getElementById('reset').addEventListener('click', () => {
+  if (!confirm('重置所有完成勾选？学习笔记会保留。')) return;
+  container.querySelectorAll('input').forEach(input => { input.checked = false; input.dispatchEvent(new Event('change')); });
+});
+updateProgress();
+</script>
+</body>
+</html>
